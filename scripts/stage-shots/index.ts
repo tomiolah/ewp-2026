@@ -64,7 +64,7 @@ for (let itemIdx = 0; itemIdx < playlistData.items.length; itemIdx++) {
 
   if (pngs.length > 0) {
     const pdfPath = join(OUT_DIR, `${safeName}.pdf`);
-    await $`img2pdf ${pngs} -o ${pdfPath}`;
+    await $`img2pdf --pagesize 1920ptx1080pt ${pngs} -o ${pdfPath}`;
     console.log(`Saved ${pdfPath}`);
   }
 }
