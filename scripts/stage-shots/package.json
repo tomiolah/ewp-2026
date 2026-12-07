@@ -5,12 +5,16 @@
   "private": true,
   "scripts": {
     "typecheck": "bun check",
-    "dev": "bun run index.ts"
+    "dev": "bun run index.ts",
+    "dev2": "bun run v2.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"
   },
   "peerDependencies": {
     "typescript": "^7"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0"
   }
 }

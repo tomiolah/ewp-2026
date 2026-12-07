@@ -55,6 +55,7 @@ for (let itemIdx = 0; itemIdx < playlistData.items.length; itemIdx++) {
 
     const imgPath = join(songImgDir, `slide_${String(slideIdx + 1).padStart(3, "0")}.png`);
     await $`screencapture -x -D ${DISPLAY_ID} ${imgPath}`;
+    // await $`sips -z 1080 1920 ${imgPath}`.quiet();
   }
 
   // 4. Bundle the captured PNGs for this song into 1 PDF
