@@ -40,8 +40,9 @@ for (let itemIdx = 0; itemIdx < playlistData.items.length; itemIdx++) {
     "/v1/presentation/active"
   );
   const totalSlides = active.presentation.groups.reduce((sum, g) => sum + g.slides.length, 0);
-
-  const safeName = `${String(itemIdx + 1).padStart(2, "0")} - ${item.id.name.replace(/[/\\?%*:|"<>]/g, "-")}`;
+  
+  const sfaeNameWithoutNumber = `${item.id.name.replace(/[/\\?%*:|"<>]/g, "-")}`
+  const safeName = `${String(itemIdx + 1).padStart(2, "0")} - ${sfaeNameWithoutNumber}`;
   const songImgDir = join(OUT_DIR, safeName);
   await mkdir(songImgDir, { recursive: true });
 
@@ -63,7 +64,7 @@ for (let itemIdx = 0; itemIdx < playlistData.items.length; itemIdx++) {
     .map((f) => join(songImgDir, f));
 
   if (pngs.length > 0) {
-    const pdfPath = join(OUT_DIR, `${safeName}.pdf`);
+    const pdfPath = join(OUT_DIR, `${sfaeNameWithoutNumber}.pdf`);
     await $`img2pdf --pagesize 1920ptx1080pt ${pngs} -o ${pdfPath}`;
     console.log(`Saved ${pdfPath}`);
   }
